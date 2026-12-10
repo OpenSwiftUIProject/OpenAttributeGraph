@@ -28,6 +28,8 @@ public struct IndirectAttribute<Value> {
         nonmutating set { identifier._indirectDependency = newValue ?? .nil }
     }
 
+    @inline(__always)
+    @inlinable
     public var value: Value {
         get { Attribute(identifier: identifier).value }
         nonmutating set { Attribute(identifier: identifier).value = newValue }
@@ -38,12 +40,16 @@ public struct IndirectAttribute<Value> {
         Attribute(identifier: identifier).changedValue(options: options)
     }
 
+    @inline(__always)
+    @inlinable
     public var wrappedValue: Value {
         get { value }
         nonmutating set { value = newValue }
         nonmutating _modify { yield &value }
     }
 
+    @inline(__always)
+    @inlinable
     public var projectedValue: Attribute<Value> {
         Attribute(identifier: identifier)
     }

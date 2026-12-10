@@ -66,6 +66,8 @@ public struct Attribute<Value> {
     /// Creates an attribute from a type-erased identifier.
     ///
     /// - Parameter identifier: The type-erased attribute identifier
+    @inline(__always)
+    @inlinable
     public init(identifier: AnyAttribute) {
         self.identifier = identifier
     }
@@ -126,6 +128,8 @@ public struct Attribute<Value> {
     // MARK: - propertyWrapper
 
     /// The current value of the attribute.
+    @inline(__always)
+    @inlinable
     public var wrappedValue: Value {
         unsafeAddress {
             OAGGraphGetValue(identifier, type: Value.self)
@@ -136,6 +140,8 @@ public struct Attribute<Value> {
     }
 
     /// The attribute itself when accessed with the `$` prefix.
+    @inline(__always)
+    @inlinable
     public var projectedValue: Attribute<Value> {
         get { self }
         set { self = newValue }
@@ -210,6 +216,8 @@ public struct Attribute<Value> {
 
     // MARK: - Value
 
+    @inline(__always)
+    @inlinable
     public var value: Value {
         unsafeAddress {
             OAGGraphGetValue(identifier, type: Value.self)
@@ -237,6 +245,8 @@ public struct Attribute<Value> {
         )
     }
 
+    @inline(__always)
+    @inlinable
     public func setValue(_ value: Value) -> Bool {
         withUnsafePointer(to: value) { valuePointer in
             OAGGraphSetValue(identifier, valuePointer: valuePointer)

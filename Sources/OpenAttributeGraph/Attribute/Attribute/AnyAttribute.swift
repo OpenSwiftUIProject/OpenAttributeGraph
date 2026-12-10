@@ -20,6 +20,8 @@ extension AnyAttribute {
         self = attribute.identifier
     }
 
+    @inline(__always)
+    @inlinable
     public func unsafeCast<Value>(to _: Value.Type) -> Attribute<Value> {
         Attribute<Value>(identifier: self)
     }

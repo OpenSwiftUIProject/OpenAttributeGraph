@@ -32,11 +32,15 @@ public struct OptionalAttribute<Value> {
         base = AnyOptionalAttribute(weakAttribute.base)
     }
 
+    @inline(__always)
+    @inlinable
     public var attribute: Attribute<Value>? {
         get { base.attribute?.unsafeCast(to: Value.self) }
         set { base.attribute = newValue?.identifier }
     }
 
+    @inline(__always)
+    @inlinable
     public var value: Value? { attribute?.value }
 
     public func changedValue(options: OAGValueOptions = []) -> (value: Value, changed: Bool)? {
@@ -47,8 +51,12 @@ public struct OptionalAttribute<Value> {
         if let attribute { body(attribute) } else { nil }
     }
 
+    @inline(__always)
+    @inlinable
     public var wrappedValue: Value? { value }
 
+    @inline(__always)
+    @inlinable
     public var projectedValue: Attribute<Value>? {
         get { attribute }
         set { attribute = newValue }

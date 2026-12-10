@@ -205,7 +205,7 @@ void OAGGraphSetNeedsUpdate(OAGGraphRef graph) {
     // graph->context->set_needs_update();
 }
 
-bool OAGGraphAnyInputsChanged(const OAGAttribute *excluded_inputs, size_t count) {
+bool OAGGraphAnyInputsChanged(const OAGAttribute * _Nullable OAG_NOESCAPE excluded_inputs, size_t count) {
     // TODO
     return false;
 }

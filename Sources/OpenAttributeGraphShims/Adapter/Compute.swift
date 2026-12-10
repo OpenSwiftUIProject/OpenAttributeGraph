@@ -47,6 +47,18 @@ extension Graph {
     public func resetProfile() {
         // TODO: placeholder
     }
+
+    @_transparent
+    public static func anyInputsChanged(
+        excluding excludedInputs: UnsafePointer<AnyAttribute>?,
+        count: Int
+    ) -> Bool {
+        guard let excludedInputs else {
+            var dummy = AnyAttribute(rawValue: 0)
+            return __IAGGraphAnyInputsChanged(&dummy, 0)
+        }
+        return __IAGGraphAnyInputsChanged(excludedInputs, count)
+    }
 }
 
 #if !canImport(Darwin)

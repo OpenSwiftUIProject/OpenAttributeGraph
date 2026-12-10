@@ -6,7 +6,7 @@ filepath() {
 }
 
 REPO_ROOT="$(dirname $(dirname $(dirname $(filepath $0))))"
-DARWINPRIVATEFRAMEWORKS_FALLBACK_REVISION="f917dcc75c52e045a6af30336b2ae63320a9a650"
+DARWINPRIVATEFRAMEWORKS_FALLBACK_REVISION="760135d9c187d4babd131d4273bc9174e6b29b3c"
 
 clone_checkout_ag() {
   cd $REPO_ROOT

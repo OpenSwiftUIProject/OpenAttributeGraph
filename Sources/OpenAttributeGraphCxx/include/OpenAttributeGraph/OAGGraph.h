@@ -101,18 +101,8 @@ OAG_EXPORT
 OAG_REFINED_FOR_SWIFT
 void OAGGraphSetNeedsUpdate(OAGGraphRef graph) OAG_SWIFT_NAME(OAGGraphRef.setNeedsUpdate(self:));
 
-#if OAG_TARGET_OS_DARWIN
 OAG_EXPORT
-OAG_REFINED_FOR_SWIFT
-bool OAGGraphAnyInputsChanged(const OAGAttribute *excluded_inputs OAG_COUNTED_BY(count), size_t count);
-#else
-// __counted_by__ is supported with Swift 6.1+ toolchain's clang on Linux.
-// But it required the count to be declared first which is not required on Apple clang.
-// See https://github.com/OpenSwiftUIProject/OpenAttributeGraph/issues/130
-OAG_EXPORT
-OAG_REFINED_FOR_SWIFT
-bool OAGGraphAnyInputsChanged(const OAGAttribute *excluded_inputs, size_t count);
-#endif
+bool OAGGraphAnyInputsChanged(const OAGAttribute * _Nullable OAG_NOESCAPE excluded_inputs OAG_COUNTED_BY_OR_NULL(count), size_t count) OAG_SWIFT_NAME(OAGGraphRef.anyInputsChanged(excluding:count:));
 
 OAG_EXPORT
 OAG_REFINED_FOR_SWIFT

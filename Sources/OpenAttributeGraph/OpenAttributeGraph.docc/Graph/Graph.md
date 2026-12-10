@@ -48,7 +48,7 @@ When an attribute changes, the graph efficiently propagates updates through thre
 
 ### Global Operations
 
-- ``anyInputsChanged(excluding:)``
+- ``anyInputsChanged(excluding:count:)``
 
 ### Output Management
 

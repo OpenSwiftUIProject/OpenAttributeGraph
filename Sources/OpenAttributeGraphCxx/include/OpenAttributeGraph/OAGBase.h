@@ -46,15 +46,30 @@
 #if __has_include(<ptrcheck.h>) // Fix conflict define issue of the SDK
 #include <ptrcheck.h>
 #define OAG_COUNTED_BY(N) __counted_by(N)
+#define OAG_COUNTED_BY_OR_NULL(N) __counted_by_or_null(N)
 #else
 #if !defined(__counted_by)
-#if __has_attribute(__counted_by__)
+#if defined(__has_feature) && (__has_feature(bounds_attributes) || __has_feature(bounds_safety_attributes))
 #define __counted_by(N) __attribute__((__counted_by__(N)))
 #else
 #define __counted_by(N)
 #endif
 #endif
+#if !defined(__counted_by_or_null)
+#if defined(__has_feature) && (__has_feature(bounds_attributes) || __has_feature(bounds_safety_attributes))
+#define __counted_by_or_null(N) __attribute__((__counted_by_or_null__(N)))
+#else
+#define __counted_by_or_null(N)
+#endif
+#endif
 #define OAG_COUNTED_BY(N) __counted_by(N)
+#define OAG_COUNTED_BY_OR_NULL(N) __counted_by_or_null(N)
+#endif
+
+#if __has_attribute(noescape)
+#define OAG_NOESCAPE __attribute__((noescape))
+#else
+#define OAG_NOESCAPE
 #endif
 
 #include "OAGSwiftSupport.h"

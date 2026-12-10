@@ -360,8 +360,11 @@ public final class Graph: Hashable {
         OAGDGGraphSetOutputValue(value)
     }
 
-    public static func anyInputsChanged(excluding excludedInputs: [AnyAttribute]) -> Bool {
-        DGGraphRef.anyInputsChanged(excludedInputs.map(\.base))
+    public static func anyInputsChanged(
+        excluding excludedInputs: UnsafePointer<AnyAttribute>?,
+        count: Int
+    ) -> Bool {
+        DGGraphRef.anyInputsChanged(UnsafeBufferPointer(start: excludedInputs, count: count).map(\.base))
     }
 
     public static func resetProfile() {

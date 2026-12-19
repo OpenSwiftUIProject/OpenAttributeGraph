@@ -91,4 +91,14 @@ extension CachedValueOptions {
 
 public let attributeGraphVendor = AttributeGraphVendor.compute
 
+@inline(__always)
+@inlinable
+public func OAGGraphGetValue<Value>(
+    _ attribute: AnyAttribute,
+    options: OAGValueOptions = [],
+    type: Value.Type = Value.self
+) -> OAGValue {
+    __IAGGraphGetValue(attribute, options, Metadata(type))
+}
+
 #endif

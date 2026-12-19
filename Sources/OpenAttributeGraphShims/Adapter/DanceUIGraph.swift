@@ -1814,6 +1814,23 @@ extension DescriptionOption {
     }
 }
 
+extension OAGValue {
+    @inline(__always)
+    public var value: UnsafeRawPointer { value_ptr }
+
+    @inline(__always)
+    public var flags: OAGChangedValueFlags { changed_value_flags }
+}
+
+@inline(__always)
+public func OAGGraphGetValue<Value>(
+    _ attribute: AnyAttribute,
+    options: OAGValueOptions = [],
+    type: Value.Type = Value.self
+) -> OAGValue {
+    OAGDGGraphGetValue(attribute.base, options, type)
+}
+
 public let attributeGraphVendor = AttributeGraphVendor.danceUIGraph
 
 #endif

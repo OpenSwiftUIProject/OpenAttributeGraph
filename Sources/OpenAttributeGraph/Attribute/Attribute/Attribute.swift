@@ -312,11 +312,15 @@ extension Attribute {
 @inlinable
 func OAGGraphCreateAttribute(index: Int, body: UnsafeRawPointer, value: UnsafeRawPointer?) -> AnyAttribute
 
-@_silgen_name("OAGGraphGetValue")
 @inline(__always)
 @inlinable
-func OAGGraphGetValue<Value>(_ attribute: AnyAttribute, options: OAGValueOptions = [], type: Value.Type = Value.self)
-    -> OAGValue
+public func OAGGraphGetValue<Value>(
+    _ attribute: AnyAttribute,
+    options: OAGValueOptions = [],
+    type: Value.Type = Value.self
+) -> OAGValue {
+    __OAGGraphGetValue(attribute, options, Metadata(type))
+}
 
 @_silgen_name("OAGGraphSetValue")
 @inline(__always)

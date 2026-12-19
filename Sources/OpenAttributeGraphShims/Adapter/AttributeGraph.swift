@@ -18,4 +18,14 @@ public typealias OAGValueOptions = AGValueOptions
 
 public let attributeGraphVendor = AttributeGraphVendor.ag
 
+@inline(__always)
+@inlinable
+public func OAGGraphGetValue<Value>(
+    _ attribute: AnyAttribute,
+    options: OAGValueOptions = [],
+    type: Value.Type = Value.self
+) -> OAGValue {
+    __AGGraphGetValue(attribute, options, Metadata(type))
+}
+
 #endif
